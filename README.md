@@ -143,9 +143,151 @@ endmodule
 ## Simulation Results
 
 ### Simulation Waveforms
+<img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/5f23bbda-4dc7-437d-9b2c-b33d9f939920" />
 
-//Attach the simulatation waveform here
+clc;
+clear;
+close;
 
+// Input sequence
+x = [1 1 1 1 1 1 1 1];
+N = 8;
+
+X = x;
+
+// Stage 1, 2 and 3 - DIF FFT
+M = N;
+
+while M >= 2
+
+    L = M/2;
+
+    for k = 0:M:N-1
+
+        for n = 0:L-1
+
+            a = X(k+n+1);
+            b = X(k+n+L+1);
+
+            X(k+n+1) = a+b;
+
+            X(k+n+L+1) = (a-b)*exp(-%i*2*%pi*n/M);
+
+        end
+    end
+
+    M = M/2;
+
+end
+
+// Bit reversal
+Y = zeros(1,N);
+
+for k = 0:N-1
+
+    r = 0;
+    temp = k;
+
+    for j = 1:3
+        r = 2*r + modulo(temp,2);
+        temp = floor(temp/2);
+    end
+
+    Y(r+1) = X(k+1);
+
+end
+
+// Display output
+disp("INPUT SEQUENCE:");
+disp(x);
+
+disp("8 POINT DFT OUTPUT:");
+disp(real(Y));
+
+disp("MAGNITUDE:");
+disp(abs(Y));
+
+// Graph
+scf(1);
+plot2d3(0:7, abs(Y), style=2);
+
+xtitle("8 Point DFT using DIF FFT",
+       "Frequency Index (k)",
+       "Magnitude |X(k)|");
+
+xgrid();
+
+clc;
+clear;
+close;
+
+// Input sequence
+x = [1 1 1 1 1 1 1 1];
+N = 8;
+
+X = x;
+
+// Stage 1, 2 and 3 - DIF FFT
+M = N;
+
+while M >= 2
+
+    L = M/2;
+
+    for k = 0:M:N-1
+
+        for n = 0:L-1
+
+            a = X(k+n+1);
+            b = X(k+n+L+1);
+
+            X(k+n+1) = a+b;
+
+            X(k+n+L+1) = (a-b)*exp(-%i*2*%pi*n/M);
+
+        end
+    end
+
+    M = M/2;
+
+end
+
+// Bit reversal
+Y = zeros(1,N);
+
+for k = 0:N-1
+
+    r = 0;
+    temp = k;
+
+    for j = 1:3
+        r = 2*r + modulo(temp,2);
+        temp = floor(temp/2);
+    end
+
+    Y(r+1) = X(k+1);
+
+end
+
+// Display output
+disp("INPUT SEQUENCE:");
+disp(x);
+
+disp("8 POINT DFT OUTPUT:");
+disp(real(Y));
+
+disp("MAGNITUDE:");
+disp(abs(Y));
+
+// Graph
+scf(1);
+plot2d3(0:7, abs(Y), style=2);
+
+xtitle("8 Point DFT using DIF FFT",
+       "Frequency Index (k)",
+       "Magnitude |X(k)|");
+
+xgrid();
 
 ## Results
 Successfully designed the 3 bit LFSR using Verilog HDL.
